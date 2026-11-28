@@ -1,5 +1,15 @@
 # Historia zmian
 
+## 7.2.1 — 2026-11-28
+
+Dodano trwałe ustawienia dodatków, zapis punktów z przypisaniem do miejsca Roblox, regulowane kamery, radar i ostrzeżenia. HUD mieści się w małym oknie, ma przewijanie, ustawienie rozmiaru tekstu i osobny przełącznik widoczności. Panel kontroli pokazuje aktualny stan modułów i raport do skopiowania. Kliknięcie opcji w tej samej chwili zachowuje pomiar jazdy. Próba pomiarowa używa własnego punktu początkowego. Utrata wybranego celu AutoSteal zwalnia wybór. Błąd aktualizacji kamery lub dodatków sprząta lokalny stan i trafia do raportu.
+
+
+## 7.2.0 — 2026-11-28
+
+Czarno-złote GUI obejmuje wybór gry, nawigację, wyszukiwarkę, karty, podgląd i komunikaty. Dodano 75 funkcji dopasowanych do pięciu trybów oraz trzy projekty statyczne BABFT. F8 sprząta nowe oznaczenia i kamerę. AutoSteal zwalnia przytrzymanie przy pisaniu i utracie fokusu, a ukryty wybrany prompt przestaje blokować wybór celu. Zapis konfiguracji przyjmuje wszystkie 10 dostępnych języków. Wyszukiwarka indeksuje również przełączniki. Fly postaci kończy pracę po usunięciu jego ogranicznika orientacji. [Lista nowych funkcji](docs/V7.2-FEATURES.md).
+
+
 ## 7.1.0 — 2026-11-14
 
 Bike Universe: farma autostrady wraca do zapisanego początku, ustawia rower w kierunku końca, koryguje dryf i wykonuje triki na prostej. Po 3 sekundach na końcu ponawia pętlę. Utrata siedzenia, wykryta przeszkoda, upadek lub brak postępu zatrzymują wejścia i uruchamiają ograniczoną próbę Q/E. F8 wyłącza odzyskiwanie. Konfiguracje konta przechowują oba punkty. Gra rozstrzyga wynik trików i zarobki. Osobny Fly napędza pojazd pod graczem i zwalnia sterowanie przy wyłączeniu lub zejściu.

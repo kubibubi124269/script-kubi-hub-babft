@@ -22,7 +22,7 @@ return function(Util,Tempo)
   self:refreshFarm();self.farming=true;self.paused=false;self.manual=false;self.state='SEARCHING';self.lastError='';return true
  end
  function C:stopFarm()
-  self.farming=false;self.paused=false;self.manual=false;self.state='STOPPED';self:clearFarmTarget();self.coins={};self.lastScanCount=0;self.runtime:release('MM2Farm');return true
+  self.farming=false;self.paused=false;self.dangerPaused=false;self.manual=false;self.state='STOPPED';self:clearFarmTarget();self.coins={};self.lastScanCount=0;self.runtime:release('MM2Farm');return true
  end
  function C:pauseFarm()if not self.farming then return false,'Najpierw uruchom autofarmę.' end;self:refreshFarm();self.paused=not self.paused;self.state=self.paused and 'PAUSED' or 'SEARCHING';return true end
  function C:setFilter(kind)
@@ -49,6 +49,9 @@ return function(Util,Tempo)
  function C:resetStats()if self.farming or self.combat then return false,'Najpierw zatrzymaj aktywne moduły.' end;self.attempts=0;self.disappeared=0;self.shots=0;self.stabs=0;self.lastError='';return true end
  function C:farmTick(now)
   if not self.farming or self.paused or now<self.nextAt then return end
+  if self.dangerCheck and self.dangerCheck() then
+   self.dangerPaused=true;self:clearFarmTarget();self.state='DANGER_PAUSE';return
+  elseif self.dangerPaused then self.dangerPaused=false;self.state='SEARCHING' end
   if self.manual then self:clearFarmTarget();self.state='MANUAL';return end
   local model,h,root=self.p:character()
   if not root or h.Sit or h.PlatformStand or h.WalkSpeed<=0 then self:clearFarmTarget();self.state='WAIT_CHARACTER';self.nextAt=now+.25;return end

@@ -1,8 +1,8 @@
 return function(M)
  local A={};A.__index=A;A.run=M.Application.run
- local N={order={'STEAL','QUICK','SETTINGS'},titles={STEAL='AutoSteal',QUICK='Narzędzia',SETTINGS='Ustawienia'},matches=M.Navigation.matches}
+ local N={order={'STEAL','GAME','QUICK','SETTINGS'},titles={STEAL='AutoSteal',GAME='Dodatki',QUICK='Narzędzia',SETTINGS='Ustawienia'},matches=M.Navigation.matches}
  function N.resolve(id)return id=='HOME' and 'STEAL' or id=='DEBUG' and 'SETTINGS' or id end
- function N.rank(id)return id=='STEAL' and 1 or id=='QUICK' and 2 or 3 end
+ function N.rank(id)for i,key in ipairs(N.order)do if id==key then return i end end;return 99 end
 
  local function normalize(text)
   return (text:lower():gsub('%s+',' '):match('^%s*(.-)%s*$'))
@@ -42,7 +42,7 @@ return function(M)
   ui.subtitle.Text='V'..M.Version.current..'  •  AUTOSTEAL'
   local home=ui:card(ui:page('STEAL'),'AutoSteal w zasięgu')
   ui:label(home,'Włącz i podejdź do Brainrota, aż gra pokaże „Steal”. Hub przytrzyma przycisk przez czas wymagany przez grę. Zanieś Brainrota do bazy samodzielnie.')
-  ui:feature(home,'AutoSteal',function()return self.enabled end,function()self:setEnabled(not self.enabled)end,function(panel)
+  ui:feature(home,'AutoSteal',function()return self.enabled end,function()return self:setEnabled(not self.enabled)end,function(panel)
    ui:label(panel,'Po otwarciu huba odejdź od celu i podejdź ponownie, jeśli napis był już widoczny. Hub podejmuje jedną próbę dla danego wyświetlenia przycisku. Po przerwie wybiera najbliższą dostępną akcję.')
   end)
   self.state=ui:label(home,'AutoSteal wyłączony.')
@@ -64,6 +64,7 @@ return function(M)
   end,'AutoSteal')
   self.runtime:connect(prompts.PromptHidden,function(prompt)
    self.shown[prompt]=nil
+   if self.preferredPrompt==prompt then self.preferredPrompt=nil end
    if self.active and self.active.prompt==prompt then self:finish(self.clock(),'Anulowano: akcja zniknęła.')end
   end,'AutoSteal')
   self.runtime:connect(prompts.PromptTriggered,function(prompt,player)
@@ -71,6 +72,7 @@ return function(M)
    if active and active.prompt==prompt and player==self.player then active.triggered=true end
   end,'AutoSteal')
   self.runtime:connect(self.player.CharacterAdded,function()self:setEnabled(false,'Odrodzenie. Włącz AutoSteal ponownie.')end,'AutoSteal')
+  self.runtime:connect(self.input.WindowFocusReleased,function()self:setEnabled(false,'Okno utraciło fokus.')end,'AutoSteal')
   self.runtime:connect(game:GetService('RunService').Heartbeat,function(dt)self.runtime:tick(dt)end,'Brainrot')
   self.runtime:schedule('AutoSteal',.05,function(_,now)
    local ok,err=pcall(self.update,self,now)
@@ -107,6 +109,7 @@ return function(M)
  end
 
  function A:setEnabled(value,reason)
+  if value and self.input:GetFocusedTextBox() then return false,'Zamknij pole tekstowe przed uruchomieniem AutoSteal.' end
   self.enabled=value
   if value then
    self.state.Text=self.ui:t('Czekam na „Steal” w zasięgu.')
@@ -115,15 +118,18 @@ return function(M)
    self.state.Text=self.ui:t(reason or 'AutoSteal wyłączony.')
   end
   self.ui:refreshFeatures()
+  return true
  end
 
  function A:update(now)
   if not self.enabled then return end
+  if self.input:GetFocusedTextBox() then self:setEnabled(false,'Otwarto pole tekstowe.');return end
   local model,root=character(self.player)
   if not root then
    self:setEnabled(false,'Brak aktywnej postaci. Włącz AutoSteal ponownie po odrodzeniu.')
    return
   end
+  if self.preferredPrompt and (not self.shown[self.preferredPrompt] or not self:distance(self.preferredPrompt,model,root)) then self.preferredPrompt=nil end
   local active=self.active
   if active then
    if active.character~=model or not self.shown[active.prompt] or not self:distance(active.prompt,model,root) then
@@ -138,7 +144,7 @@ return function(M)
   for prompt,row in pairs(self.shown) do
    if not prompt:IsDescendantOf(workspace) then
     self.shown[prompt]=nil
-   elseif not row.attempted then
+   elseif not row.attempted and (not self.preferredPrompt or prompt==self.preferredPrompt) then
     local distance=self:distance(prompt,model,root)
     if distance and (not best or distance<best or distance==best and row.order<record.order) then closest,record,best=prompt,row,distance end
    end

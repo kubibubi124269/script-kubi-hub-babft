@@ -1,6 +1,6 @@
 return function(M)
  local A={};A.__index=A;A.run=M.Application.run;A.notify=M.Application.notify;A.copy=M.Application.copy
- local N={order={'MISC','PLAYER','CAMERA','TELEPORT','QUICK','SETTINGS'},titles={MISC='Główne',PLAYER='Postać',CAMERA='Widok',TELEPORT='Teleport',QUICK='Narzędzia',SETTINGS='Ustawienia'},matches=M.Navigation.matches}
+ local N={order={'MISC','PLAYER','CAMERA','TELEPORT','GAME','QUICK','SETTINGS'},titles={MISC='Główne',PLAYER='Postać',CAMERA='Widok',TELEPORT='Teleport',GAME='Dodatki',QUICK='Narzędzia',SETTINGS='Ustawienia'},matches=M.Navigation.matches}
  function N.resolve(id)return id=='HOME' and 'MISC' or id=='DEBUG' and 'SETTINGS' or id end
  function N.rank(id)for i,key in ipairs(N.order)do if id==key then return i end end;return 99 end
  function A.new(onCreating)
@@ -71,7 +71,7 @@ return function(M)
   end)
   ui:feature(view,'Pierwsza osoba',function()return self.zoomMode=='FIRST' end,function()if self.zoomMode=='FIRST' then return self:setZoom(nil)else return self:setZoom('FIRST')end end,function(panel)ui:label(panel,'Ustawia lokalny tryb pierwszej osoby. Wyłączenie przywraca poprzedni tryb i zoom.')end)
   local settings=ui:page('SETTINGS');local s=ui:card(settings,'Wygląd huba')
-  ui:cycle(s,'Akcent',{'BLUE','PURPLE'},function()return self.config.data.ui.theme end,function(v)self.config.data.ui.theme=v;ui:theme()end)
+
   ui:toggle(s,'Tryb kompaktowy',function()return self.config.data.ui.compact end,function(v)self.config.data.ui.compact=v;ui:fit()end)
   M.Profiles.page(self);M.CommunityLinks.page(self)
   ui.statusBody=ui:card(settings,'Ostatni komunikat');ui.statusInfo=ui:label(ui.statusBody,'Gotowy.');ui.routes.DEBUG=ui.statusBody

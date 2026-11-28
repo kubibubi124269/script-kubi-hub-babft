@@ -1,4 +1,4 @@
-# KUBI HUB DELUXE 7.1
+# KUBI HUB DELUXE 7.2.1
 
 Ten sam loader otwiera wybór języka, kartę społeczności i menu BABFT / MM2 / Steal a Brainrot / Bike Universe / Universal. Automaty zaczynają wyłączone.
 
@@ -6,7 +6,11 @@ Ten sam loader otwiera wybór języka, kartę społeczności i menu BABFT / MM2 
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kubibubi124269/script-kubi-hub-babft/main/main.lua"))()
 ```
 
-**Nowe w 7.1 — Bike Universe:** w **Jazda → Autostrada** zapisz na rowerze punkt A, a potem B na tym samym prostym pasie (70–2000 studów dalej). Włącz **Farma autostrady**. Hub wraca do A, koryguje skręt i wykonuje wheelie oraz triki, gdy rower jedzie prosto. Na końcu odczekuje 3 sekundy przed kolejną pętlą. Po wykrytej kraksie próbuje odtworzyć rower przez Q i E; po serii nieudanych powrotów staje. **F8** zatrzymuje jazdę i ponawianie. Punkty A/B można zapisać w profilu. Kasa jest naliczana przez grę, a działanie fizyki i wypłat wymaga próby w Robloxie.
+**Ulepszenia 7.2.1** — panel **Ustawienia → Kontrola działania i dodatki** pokazuje stan modułów i umożliwia skopiowanie raportu. HUD można ukryć, przewijać i powiększyć jego tekst. PPM / ⋯ na radarze, ostrzeżeniach i kamerach otwiera ich opcje. Punkty bazy, dostawy, schronienia i serwisu zapisują się wraz z profilem konta. STOP usuwa oznaczenia; przycisk **Pokaż zapisane punkty** przywraca je dla tego samego miejsca. Ustawienia HUD i zasięgów zapisują się w profilu. Nowe pomiary jazdy zachowują stan podczas klikania opcji.
+
+**Nowe w 7.2** — czarno-złote GUI oraz **Dodatki** z 15 nowymi funkcjami w każdym z pięciu trybów. BABFT ma trzy nowe projekty i narzędzia warsztatu. MM2 ma panel rundy i pauzę farmy przy wykrytym nożu. Brainrot ma punkty bazy i wybór widocznej akcji. Bike Universe ma telemetrię jazdy, próby pomiarowe i kamery. Universal ma kompas, pomiary i narzędzia kamery. Pełna [lista 75 dodatków](docs/V7.2-FEATURES.md) zawiera sposób ich działania. **F8** zatrzymuje także nowe funkcje i przywraca kamerę. Poprawiono wyszukiwanie przełączników, zapis 10 języków oraz zwalnianie AutoSteal podczas pisania.
+
+**Z wydania 7.1 — Bike Universe:** w **Jazda → Autostrada** zapisz na rowerze punkt A, a potem B na tym samym prostym pasie (70–2000 studów dalej). Włącz **Farma autostrady**. Hub wraca do A, koryguje skręt i wykonuje wheelie oraz triki, gdy rower jedzie prosto. Na końcu odczekuje 3 sekundy przed kolejną pętlą. Po wykrytej kraksie próbuje odtworzyć rower przez Q i E; po serii nieudanych powrotów staje. **F8** zatrzymuje jazdę i ponawianie. Punkty A/B można zapisać w profilu. Kasa jest naliczana przez grę, a działanie fizyki i wypłat wymaga próby w Robloxie.
 
 **Fly na motorze:** wsiądź i otwórz **Jazda → Lot na motorze**. WASD steruje kierunkiem, Spacja wznosi, lewy Ctrl opuszcza, a F8 wyłącza lot. Prędkość ustawisz przez **PPM / ⋯**. Fly działa osobno od farmy; opuszczenie siedzenia wyłącza napęd lotu.
 
@@ -39,7 +43,7 @@ MM2 zachowuje Aimbot, Auto Shot, ESP ról, Auto Gun, Knife Aura, obieg z własny
 
 Nowe w MM2: podgląd gracza z przywróceniem kamery, teleport do wybranego gracza i ostrzeżenie o bliskim Murdererze rozpoznanym po nożu. Opcje nicku i odległości są pod PPM.
 
-Sprawdzenie: testy logiki i klienta, 4 importy modeli, 48 modułów (Luau 0.744). Nie testowano w natywnym kliencie Roblox ani na publicznych serwerach.
+Sprawdzenie: testy logiki i klienta, 4 importy modeli, 51 modułów (Luau 0.744). Nie testowano w natywnym kliencie Roblox ani na publicznych serwerach.
 
 [Raport V6.1](docs/V6.1-REPORT.md) · [Testy w grze](docs/TESTING.md) · [Źródła modeli](docs/COMMUNITY-MODELS.md) · [Historia](CHANGELOG.md)
 

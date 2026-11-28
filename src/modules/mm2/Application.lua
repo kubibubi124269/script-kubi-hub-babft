@@ -115,7 +115,7 @@ return function(M)
   ui:button(move,'Przywróć ruch',function()return self.movement:reset()end)
   local settings=ui:page('SETTINGS');local s=ui:card(settings,'KUBI HUB / MM2')
   self.homeInfo=ui:label(s,'');ui:button(s,'STOP WSZYSTKO',function()self:stopAll()end)
-  ui:cycle(s,'Akcent',{'BLUE','PURPLE'},function()return self.config.data.ui.theme end,function(v)self.config.data.ui.theme=v;ui:theme()end);ui:toggle(s,'Tryb kompaktowy',function()return self.config.data.ui.compact end,function(v)self.config.data.ui.compact=v;ui:fit()end)
+  ui:toggle(s,'Tryb kompaktowy',function()return self.config.data.ui.compact end,function(v)self.config.data.ui.compact=v;ui:fit()end)
   M.Profiles.page(self);M.CommunityLinks.page(self)
   ui.statusBody=ui:card(settings,'Ostatni komunikat');ui.statusInfo=ui:label(ui.statusBody,'Gotowy.')
   local debug=ui:card(settings,'Raport MM2');ui.routes.DEBUG=debug
@@ -139,7 +139,7 @@ return function(M)
   local c=self.controller;local roles={};for _,p in ipairs(self.platform:people()) do roles[#roles+1]=p.player.Name..': '..p.role end
   self.ui.subtitle.Text='V'..M.Version.current..'  •  MURDER MYSTERY 2'
   self.homeInfo.Text=string.format('MM2: %s\nWłasna rola / broń: %s\nFPS %.1f • zbieranie: %s\nAkcja walki: %s',self.platform.allowed and 'wykryto' or 'nie wykryto — moduły gry zablokowane',self.platform:role(self.player),self.fps,c.state,c.combat and c.combat.kind or 'STOP')
-  local states={STOPPED='Wyłączona',SEARCHING='Szukam przedmiotów',WAIT_ITEMS='Brak przedmiotu w zasięgu — podejdź bliżej',WAIT_CHARACTER='Czekam na aktywną postać',BAG_FULL='Pełna torba — czekam',PICKUP='Czekam na odbiór',APPROACH=c.farmMotion=='Lot' and 'Lecę do przedmiotu' or 'Idę do przedmiotu',MANUAL='Sterujesz ręcznie',PAUSED='Pauza'}
+  local states={STOPPED='Wyłączona',SEARCHING='Szukam przedmiotów',WAIT_ITEMS='Brak przedmiotu w zasięgu — podejdź bliżej',WAIT_CHARACTER='Czekam na aktywną postać',BAG_FULL='Pełna torba — czekam',PICKUP='Czekam na odbiór',APPROACH=c.farmMotion=='Lot' and 'Lecę do przedmiotu' or 'Idę do przedmiotu',MANUAL='Sterujesz ręcznie',PAUSED='Pauza',DANGER_PAUSE='Pauza — bliski gracz z nożem'}
   self.farmInfo.Text=string.format('%s: %s\nPróby odbioru %d • zniknięcia obiektów %d\nNie jest to potwierdzone saldo monet ani cukierków.\n%s',self.ui:t('Stan'),self.ui:t(states[c.state] or c.state)..' · '..c.lastScanCount,c.attempts,c.disappeared,c.lastError)
   self.combatInfo.Text=string.format('Aimbot %s • Auto Shot %s\nAktywacje pistoletu %d • noża %d\n%s',c.aimbot and 'ON' or 'OFF',c.autoShot and 'ON' or 'OFF',c.shots,c.stabs,c.lastError)
   self.rolesInfo.Text=#roles>0 and table.concat(roles,'\n') or 'Brak innych aktywnych postaci.'

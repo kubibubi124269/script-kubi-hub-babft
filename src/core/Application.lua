@@ -63,6 +63,7 @@ return function(M)
  end
  function App:applyConfig()
   self:stopAll();self.farm.settings=self.config.data.farm;self.movement.settings=self.config.data.movement
+  if self.gameTools then self.gameTools:restoreProfile()end
   if self.builder:isBusy() then self.deferredConfig=true;return true end
   if self.builder.source then local ok,err=self.builder:edit(self.config.data.builder);if not ok then return false,err end end
   self.ui:fit();self.ui:theme();self.ui:refreshControls();self.previewDirty=true;return true
@@ -293,7 +294,7 @@ return function(M)
   self.configBox=ui:field(card,'Konfiguracja JSON','',nil,true)
   ui:button(card,'Eksport ustawień',function()self:copy(self.config:export(),self.configBox)end);ui:button(card,'Import ustawień',function()local ok,err=self.config:import(self.configBox.Text);if not ok then return false,err end;return self:applyConfig()end)
   ui:button(card,'Przywróć poprzednią konfigurację',function()local ok,err=self.config:rollback();if not ok then return false,err end;return self:applyConfig()end);ui:button(card,'Ustawienia domyślne',function()self.config:reset();return self:applyConfig()end)
-  ui:cycle(card,'Akcent',{'BLUE','PURPLE'},function()return self.config.data.ui.theme end,function(v)self.config.data.ui.theme=v;ui:theme()end)
+
   ui:toggle(card,'Tryb kompaktowy',function()return self.config.data.ui.compact end,function(v)self.config.data.ui.compact=v;ui:fit()end);ui:toggle(card,'Podpowiedzi',function()return self.config.data.ui.tooltips end,function(v)self.config.data.ui.tooltips=v end)
   ui:button(card,'Pomoc i nawigacja',function()self:notify('Pomoc','Prawy Ctrl ukrywa okno. U góry wyszukaj nazwę funkcji. Kliknij nagłówek sekcji, aby ją rozwinąć. Raport błędów i wydajność znajdziesz w Settings.')end)
   M.CommunityLinks.page(self)

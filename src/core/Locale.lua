@@ -2,6 +2,7 @@ local L={}
 L.codes={'PL','EN','RU','UK','ZH','ES','DE','PT','FR','IT'}
 L.names={PL='Polski',EN='English',RU='Русский',UK='Українська',ZH='简体中文',ES='Español',DE='Deutsch',PT='Português',FR='Français',IT='Italiano'}
 local rows={
+ ['Dodatki']={'Game extras','Дополнения','Доповнення','游戏工具','Extras del juego','Spiel-Extras','Extras do jogo','Outils du jeu','Extra del gioco'},
  ['Lot na motorze']={'Motorcycle flight','Полёт на мотоцикле','Політ на мотоциклі','摩托车飞行','Vuelo en moto','Motorradflug','Voo de moto','Vol à moto','Volo in moto'},
  ['Fly na motorze']={'Fly motorcycle','Летать на мотоцикле','Летіти на мотоциклі','驾驶摩托车飞行','Volar en moto','Motorrad fliegen','Voar de moto','Voler à moto','Vola in moto'},
  ['Prędkość lotu']={'Flight speed','Скорость полёта','Швидкість польоту','飞行速度','Velocidad de vuelo','Fluggeschwindigkeit','Velocidade de voo','Vitesse de vol','Velocità di volo'},

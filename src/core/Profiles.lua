@@ -53,6 +53,8 @@ return function(M)
   local last=storage.last()
   app.accountProfile=last or 'default'
   if last then app.loadedProfile=app.config:load(last)end
+  app.language=app.language or app.config.data.language
+  app.config.data.language=app.language
  end
  function P.page(app)
   local ui=app.ui
@@ -70,6 +72,8 @@ return function(M)
    if app.applyConfig then return app:applyConfig()end
    app:stopAll()
    if app.restoreProfile then app:restoreProfile()end
+   if app.gameTools then app.gameTools:restoreProfile()end
+   if app.highway then app.highway:label()end
    if app.movement then app.movement.settings=app.config.data.movement end
    ui:fit();ui:theme();ui:refreshControls();return true
   end
