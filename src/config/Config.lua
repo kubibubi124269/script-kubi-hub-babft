@@ -2,6 +2,8 @@ return function(Util,Inventory)
  local Config={version=2}
  Config.defaults={schemaVersion=2,ui={theme='GOLD',width=960,height=650,x=.08,y=.08,compact=false,tooltips=true},farm={profile='NORMAL',route='Przejście',retryLimit=2,stopAfter=0,crossingTime=.8},builder={material='ORIGINAL',yaw=0,mirrorX=false,mirrorZ=false,previewLayer=0,scale=1,offsetX=0,offsetY=0,offsetZ=0},movement={walk=16,jump=50,flySpeed=40},performance={profile='BALANCED'},mm2={tempo='NORMAL',kind='BOTH',motion='Lot',range=32,timeout=.8},brainrot={tempo='NORMAL'},bike={tempo='NORMAL',wheelie=true,tricks=true,guard=true,antiIdle=false,boost=false,highway={}},favorites={},language='PL'}
  Config.defaults.extras={hud=true,hudTextSize=12,radarRange=60,warningRange=15,dangerRange=28,cameraHeight=55,chaseDistance=18,chaseHeight=7,savedPoints={placeId=0,values={}}}
+ for _,key in ipairs({'fullAutoFarm','fullAutoPickup','fullAutoGun','fullAutoKnife','wallCheck'})do Config.defaults.mm2[key]=true end
+ Config.defaults.mm2.shotInterval=.7
  function Config.profileName(name)
   if type(name)~='string' or #name<1 or #name>24 or not name:match('^[%a%d][%w_%-]*$') then return false end
   local n=name:upper();return n~='CON' and n~='PRN' and n~='AUX' and n~='NUL' and not n:match('^COM[1-9]$') and not n:match('^LPT[1-9]$')
@@ -18,10 +20,17 @@ return function(Util,Inventory)
   end
   for _,s in ipairs({{'ui','width',340,1200,true},{'ui','height',400,900,true},{'ui','x',0,.95},{'ui','y',0,.95},{'farm','crossingTime',.4,3},{'farm','retryLimit',0,3,true},{'farm','stopAfter',0,10000,true},{'builder','yaw',-360,360},{'builder','previewLayer',0,1000,true},{'movement','walk',8,60},{'movement','jump',20,120},{'movement','flySpeed',10,100}}) do number(table.unpack(s)) end
   for _,s in ipairs({{'builder','scale',.1,2},{'builder','offsetX',-1000,1000},{'builder','offsetY',-1000,1000},{'builder','offsetZ',-1000,1000},{'mm2','range',8,45},{'mm2','timeout',.3,2}}) do number(table.unpack(s)) end
+  number('mm2','shotInterval',.35,3)
   for _,s in ipairs({{'extras','hudTextSize',11,18,true},{'extras','radarRange',20,200,true},{'extras','warningRange',5,60,true},{'extras','dangerRange',10,60,true},{'extras','cameraHeight',20,100,true},{'extras','chaseDistance',10,40,true},{'extras','chaseHeight',3,15,true}}) do number(table.unpack(s)) end
   local hud=read('extras','hud')
   if hud~=nil then
    if type(hud)=='boolean' then out.extras.hud=hud else errors[#errors+1]='extras.hud: wymagany boolean' end
+  end
+  for _,key in ipairs({'fullAutoFarm','fullAutoPickup','fullAutoGun','fullAutoKnife','wallCheck'})do
+   local value=read('mm2',key)
+   if value~=nil then
+    if type(value)=='boolean' then out.mm2[key]=value else errors[#errors+1]='mm2.'..key..': wymagany boolean' end
+   end
   end
   local saved=read('extras','savedPoints')
   if saved~=nil then

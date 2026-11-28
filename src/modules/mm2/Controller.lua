@@ -24,7 +24,11 @@ return function(Util,Tempo)
  function C:stopFarm()
   self.farming=false;self.paused=false;self.dangerPaused=false;self.manual=false;self.state='STOPPED';self:clearFarmTarget();self.coins={};self.lastScanCount=0;self.runtime:release('MM2Farm');return true
  end
- function C:pauseFarm()if not self.farming then return false,'Najpierw uruchom autofarmę.' end;self:refreshFarm();self.paused=not self.paused;self.state=self.paused and 'PAUSED' or 'SEARCHING';return true end
+ function C:pauseFarm()
+  if self.fullAuto then self.autoPaused=not self.autoPaused;if self.autoPaused then self:clearAutoMotion('PAUSED')end;return true end
+  if not self.farming then return false,'Najpierw uruchom autofarmę.' end
+  self:refreshFarm();self.paused=not self.paused;self.state=self.paused and 'PAUSED' or 'SEARCHING';return true
+ end
  function C:setFilter(kind)
   if kind~='BOTH' and kind~='COIN' and kind~='CANDY' then return false,'Nieznany filtr.' end
   self.kind=kind;self:refreshFarm();return true
@@ -36,6 +40,87 @@ return function(Util,Tempo)
  function C:setTempo(mode)
   if not Tempo.mm2[mode] then return false,'Nieznany profil.' end
   self.farmTempo=mode;return true
+ end
+ function C:clearAutoMotion(state)
+  self:stopFarm();self:stopCombat();self.autoTarget=nil;self.autoState=state
+ end
+ function C:stopFullAuto()
+  self.fullAuto=false;self.autoPaused=false;self.autoDrop=nil;self.autoPickupUntil=nil
+  self.aimbot=false;self.autoShot=false;self.autoGun=false;self.aura=false
+  self:clearAutoMotion('OFF');return true
+ end
+ function C:startFullAuto()
+  if not self.p.allowed then return false,'Najpierw dołącz do Murder Mystery 2.' end
+  local lock=self.runtime.lock
+  if lock and lock~='MM2Farm' and lock~='MM2Combat' then return false,'Najpierw zatrzymaj moduł '..lock end
+  self:stopFullAuto();self.p:stopWatch()
+  self.fullAuto=true;self.autoState='WAIT_ROUND';self.autoDecisionAt=0;self.autoNextFight=0
+  self.nextGunAt=0;self.autoDropAttempts=0;self.lastError=''
+  return true
+ end
+ function C:fullAutoTick(now)
+  if not self.fullAuto then return end
+  if self.autoPaused then self:clearAutoMotion('PAUSED');return end
+  if self.autoBlocked and self.autoBlocked() then self:clearAutoMotion('MANUAL');return end
+  if self.runtime.lock and self.runtime.lock~='MM2Farm' and self.runtime.lock~='MM2Combat' then self:clearAutoMotion('WAIT_MODULE');return end
+  local player=self.p.player
+  local _,_,root=self.p:character()
+  if not root or player:GetAttribute('InGame')==false or player:GetAttribute('Alive')==false then self:clearAutoMotion('WAIT_ROUND');return end
+  if self.p.spectating then self:clearAutoMotion('SPECTATE');return end
+  if now<(self.autoDecisionAt or 0) then return end
+  self.autoDecisionAt=now+.15
+  local options=self.autoOptions or {farm=true,pickup=true,gun=true,knife=true}
+  if self.p:tool('Knife') and options.knife then
+   self:stopFarm();self.autoTarget=nil;self.autoState='KNIFE'
+   if not self.combat and now>=(self.autoNextFight or 0) and #self.p:people()>0 then
+    local ok,err=self:startKillAll()
+    if not ok then self.lastError=err;self.autoNextFight=now+1;return end
+    table.sort(self.combat.targets,function(a,b)
+     if (a.role=='Sheriff')~=(b.role=='Sheriff') then return a.role=='Sheriff' end
+     return (a.root.Position-root.Position).Magnitude<(b.root.Position-root.Position).Magnitude
+    end)
+    self.autoNextFight=now+2
+   end
+   return
+  end
+  if self.combat then self:stopCombat() end
+  if self.p:tool('Gun') and options.gun then
+   local target=self.p:personByRole('Murderer')
+   if target then
+    target.part=target.character:FindFirstChild('Head') or target.root
+    if not self.settings.wallCheck or self.p:visible(target,target.part.Position) then
+     self:clearAutoMotion('GUN');self.autoTarget=target;return
+    end
+   end
+  end
+  self.autoTarget=nil
+  if options.pickup and not self.p:tool('Gun') and not self.p:tool('Knife') then
+   local drop=self.p.world:FindFirstChild('GunDrop')
+   local part=drop and self.p:part(drop)
+   if part and part.Parent and drop:GetAttribute('Collected')~=true then
+    if self.autoDrop~=drop then self.autoDrop=drop;self.autoDropAttempts=0;self.nextGunAt=0 end
+    if now>=self.nextGunAt then
+     self:clearAutoMotion('PICKUP')
+     local locked,why=self.runtime:acquire('MM2Pickup')
+     if not locked then self.autoState='WAIT_MODULE';self.lastError=why;return end
+     local called,ok,err=pcall(self.p.pickupGun,self.p);self.runtime:release('MM2Pickup')
+     if not called then self:stopFullAuto();self.autoState='ERROR';self.lastError=tostring(ok);return end
+     self.autoDropAttempts+=1
+     self.nextGunAt=now+(self.autoDropAttempts>=3 and 10 or 1.5)
+     if self.autoDropAttempts>=3 then self.autoDropAttempts=0 end
+     self.autoPickupUntil=now+.8
+     if not ok then self.lastError=err end
+     return
+    elseif self.autoPickupUntil and now<self.autoPickupUntil then self:clearAutoMotion('PICKUP');return end
+   else self.autoDrop=nil;self.autoPickupUntil=nil end
+  end
+  if not options.farm then self:clearAutoMotion('WAIT_TARGET');return end
+  if self.p:bagFull() then self:clearAutoMotion('BAG_FULL');return end
+  if not self.farming then
+   local ok,err=self:startFarm()
+   if not ok then self.autoState='WAIT_MODULE';self.lastError=err;return end
+  end
+  self.autoState='FARM'
  end
  function C:arrival(delta)
   return horizontal(delta).Magnitude<=.65 and (self.farmMotion=='Chód' or math.abs(delta.Y)<=2.75)
@@ -139,13 +224,13 @@ return function(Util,Tempo)
   if now-action.started>25 or self.p:role(self.p.player)~='Murderer' then self:stopCombat();return end
   if now<action.nextAt then return end
   local target=action.targets[action.index];if not target then self:stopCombat();return end
-  if not target.root.Parent or target.humanoid.Health<=0 then action.index+=1;return end
+  if not target.root.Parent or target.humanoid.Health<=0 or target.player.Character~=target.character or target.player:GetAttribute('Alive')==false or target.player:GetAttribute('InGame')==false then action.index+=1;return end
   local ok,err=self.p:teleport(target.root.CFrame*CFrame.new(0,0,1.8));if not ok then self.lastError=err;self:stopCombat();return end
   ok,err=self.p:activate('Knife');if ok then self.stabs+=1 else self.lastError=err end
   action.index+=1;action.nextAt=now+.45
  end
  function C:tick(dt)
-  local now=self.clock();self:farmTick(now);self:combatTick(now)
+  local now=self.clock();self:fullAutoTick(now);self:farmTick(now);self:combatTick(now)
   if self.p.allowed and not self.farming and not self.combat then
    if self.autoGun and not self.runtime.lock and now>=self.nextGunAt and not self.p:tool('Gun') and not self.p:tool('Knife') then self.nextGunAt=now+1.25;self.p:pickupGun() end
    if self.aura and now-self.lastKnife>=.45 and self.p:tool('Knife') then
@@ -156,13 +241,20 @@ return function(Util,Tempo)
  function C:aimTick(dt)
   if self.p.spectating then return end
   local now=self.clock()
-  if self.p.allowed and (self.aimbot or self.autoShot) and not self.combat then
-   local target=self.p:target(self.settings)
+  local autoGun=self.fullAuto and self.autoState=='GUN'
+  if self.fullAuto and (not autoGun or self.autoBlocked and self.autoBlocked()) then return end
+  if self.p.allowed and (self.aimbot or self.autoShot or autoGun) and not self.combat then
+   local target
+   if autoGun then target=self.autoTarget else target=self.p:target(self.settings) end
+   if target and autoGun then
+    local live=target.player.Character==target.character and target.humanoid.Health>0 and target.part.Parent and target.player:GetAttribute('Alive')~=false and target.player:GetAttribute('InGame')~=false and self.p:role(target.player)=='Murderer'
+    if not live or self.settings.wallCheck and not self.p:visible(target,target.part.Position) then self.autoTarget=nil;return end
+   end
    if target then self.p:aim(target,self.settings,dt)
-    if self.autoShot and now-self.lastShot>=self.settings.shotInterval and self.p:tool('Gun') then self.lastShot=now;local ok,err=self.p:activate('Gun');if ok then self.shots+=1 else self.lastError=err end end
+    if (self.autoShot or autoGun) and now-self.lastShot>=self.settings.shotInterval and self.p:tool('Gun') then self.lastShot=now;local ok,err=self.p:activate('Gun');if ok then self.shots+=1 else self.lastError=err end end
    end
   end
  end
- function C:stopAll()self:stopFarm();self:stopCombat();if self.avatar then self.avatar:reset()end;if self.itemESP then self.itemESP.coins=false;self.itemESP.gun=false end;self.aimbot=false;self.autoShot=false;self.autoGun=false;self.aura=false;self.esp=false;self.p:close()end
+ function C:stopAll()self:stopFullAuto();if self.avatar then self.avatar:reset()end;if self.itemESP then self.itemESP.coins=false;self.itemESP.gun=false end;self.esp=false;self.p:close()end
  return C
 end

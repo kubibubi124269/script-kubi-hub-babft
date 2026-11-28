@@ -1,7 +1,9 @@
 {
-  "version": "7.2.1",
+  "version": "7.3.0",
   "releaseDate": "2026-11-28",
   "changes": [
+    "Full Auto: pauza, obsługa kolejnych rund, wybór zadań pod PPM i STOP przez F8",
+    "Full Auto MM2: dobór działań do własnej broni, podnoszenie pistoletu i farmienie monet",
     "Pomiar jazdy zachowuje stan podczas zmiany opcji; błędy kamery zwalniają sterowanie",
     "Zapis punktów bazy, dostawy, schronienia i serwisu w profilach konta",
     "Ustawienia radaru i kamer pod PPM, przewijany HUD i panel kontroli działania",
@@ -10,5 +12,5 @@
     "Trzy nowe statyczne projekty BABFT, panel rundy MM2, punkty bazy, telemetria jazdy i narzędzia kamery",
     "Poprawki wyszukiwarki, zapisu języka, AutoSteal przy wpisywaniu oraz przywracania kamery i STOP"
   ],
-  "compatibility": "Testy obejmują logikę, uruchamianie pięciu trybów i sprzątanie funkcji. Fizyka Roblox, aktualne narzędzia BABFT, zaliczanie interakcji i nagrody serwera wymagają testu w grze."
+  "compatibility": "Full Auto używa istniejących kontrolerów i własnej zaobserwowanej broni. Rola celu wynika z widocznego wyposażenia. Testy klienta potwierdzają koordynację działań. Trafienia, nagrody i wynik rundy zatwierdza serwer Roblox i wymagają próby w grze."
 }

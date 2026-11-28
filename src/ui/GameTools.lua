@@ -615,6 +615,7 @@ return function(M)
    lines[#lines + 1] = 'Farma: ' .. app.farm.state .. ' · Builder: ' .. app.builder.state
    lines[#lines + 1] = app.adapter.capabilities.build and 'Budowanie dostępne' or 'Przed BUILD użyj TEST 1 BLOKU w warsztacie'
   elseif self.mode == 'MM2' then
+   lines[#lines + 1] = 'Full Auto: ' .. (app.controller.autoState or 'OFF')
    lines[#lines + 1] = 'Zbieranie: ' .. app.controller.state
    lines[#lines + 1] = app.platform:role(app.player)
   elseif self.mode == 'BRAINROT' then
@@ -763,8 +764,8 @@ return function(M)
    return originalStop(current, ...)
   end
   if mode ~= 'BIKE' then
-   app.runtime:connect(app.input.InputBegan, function(input, processed)
-    if not processed and input.KeyCode == Enum.KeyCode.F8 and not app.input:GetFocusedTextBox() then app:stopAll() end
+   app.runtime:connect(app.input.InputBegan, function(input)
+    if input.KeyCode == Enum.KeyCode.F8 then app:stopAll() end
    end, 'STOP')
   end
   app.runtime:connect(app.player.CharacterAdded, function() self:reset(); ui:refreshFeatures() end, 'Dodatki')

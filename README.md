@@ -1,10 +1,12 @@
-# KUBI HUB DELUXE 7.2.1
+# KUBI HUB DELUXE 7.3
 
 Ten sam loader otwiera wybór języka, kartę społeczności i menu BABFT / MM2 / Steal a Brainrot / Bike Universe / Universal. Automaty zaczynają wyłączone.
 
 ```lua
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kubibubi124269/script-kubi-hub-babft/main/main.lua"))()
 ```
+
+**Nowe w 7.3 — MM2 Full Auto.** Otwórz **MM2 → Autofarm → Full Auto MM2** i włącz **Full Auto**. Tryb wybiera walkę własnym nożem, celowanie i strzał własnym pistoletem do wykrytego Murderera, podniesienie upuszczonej broni albo zbieranie monet. Ustawienia zadań są pod **PPM / ⋯**. **F8** i **STOP Full Auto** zatrzymują tryb. Pauza zachowuje jego włączenie. Full Auto czeka na kolejną aktywną postać i rundę, a pisanie i ręczne sterowanie chwilowo przerywają działania. Profil zapisuje wybór zadań. Wygrane i trafienia wymagają sprawdzenia w grze.
 
 **Ulepszenia 7.2.1** — panel **Ustawienia → Kontrola działania i dodatki** pokazuje stan modułów i umożliwia skopiowanie raportu. HUD można ukryć, przewijać i powiększyć jego tekst. PPM / ⋯ na radarze, ostrzeżeniach i kamerach otwiera ich opcje. Punkty bazy, dostawy, schronienia i serwisu zapisują się wraz z profilem konta. STOP usuwa oznaczenia; przycisk **Pokaż zapisane punkty** przywraca je dla tego samego miejsca. Ustawienia HUD i zasięgów zapisują się w profilu. Nowe pomiary jazdy zachowują stan podczas klikania opcji.
 

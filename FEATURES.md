@@ -1,4 +1,7 @@
-# Funkcje KUBI HUB DELUXE 7.2.1
+# Funkcje KUBI HUB DELUXE 7.3
+
+**MM2 → Autofarm → Full Auto MM2** koordynuje zbieranie, podnoszenie broni i walkę według aktualnie dostępnego własnego wyposażenia. PPM / ⋯ wybiera zadania, interwał strzałów i sprawdzanie ścian. Pisanie oraz ręczne sterowanie wstrzymują akcje. F8, STOP i zamknięcie zwalniają kontrolery. Wybrany tryb może pracować w tle i czeka na następną rundę. Testy potwierdzają koordynację i sprzątanie stanu, a wynik meczu zatwierdza gra.
+
 
 W 7.2.1 dodatki mają ustawienia radaru, ostrzeżeń i kamer pod PPM / ⋯, zapis punktów w profilach, przewijany HUD oraz panel kontroli działania.
 

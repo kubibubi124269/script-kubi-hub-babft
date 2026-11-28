@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 7.3.0 — 2026-11-28
+
+Dodano Full Auto MM2. Koordynator korzysta z istniejącej farmy, podnoszenia broni i obiegu celów z własnym nożem. Po zaobserwowaniu własnego pistoletu wybiera Murderera rozpoznanego po nożu. Próby podniesienia broni mają przerwy i czas na odczyt wyposażenia. Pełna torba, pauza, ręczne sterowanie i oczekiwanie na rundę zwalniają ruch. Tryb obsługuje odrodzenie oraz pracę w tle. F8 działa także przy aktywnym polu tekstowym. Profile zapisują zadania z pozostawieniem trybu wyłączonego po wczytaniu. Poprawiono pomijanie starej postaci celu po jego respawnie. Walidacja w grze pozostaje potrzebna dla trafień i wygranych.
+
+
 ## 7.2.1 — 2026-11-28
 
 Dodano trwałe ustawienia dodatków, zapis punktów z przypisaniem do miejsca Roblox, regulowane kamery, radar i ostrzeżenia. HUD mieści się w małym oknie, ma przewijanie, ustawienie rozmiaru tekstu i osobny przełącznik widoczności. Panel kontroli pokazuje aktualny stan modułów i raport do skopiowania. Kliknięcie opcji w tej samej chwili zachowuje pomiar jazdy. Próba pomiarowa używa własnego punktu początkowego. Utrata wybranego celu AutoSteal zwalnia wybór. Błąd aktualizacji kamery lub dodatków sprząta lokalny stan i trafia do raportu.
