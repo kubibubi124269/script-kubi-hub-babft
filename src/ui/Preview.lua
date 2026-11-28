@@ -1,7 +1,7 @@
 return function(Util,Schema,Inventory)
  local Preview={};Preview.__index=Preview
  function Preview.new(parent)
-  local viewport=Instance.new('ViewportFrame');viewport.Name='SchematicPreview';viewport.Size=UDim2.new(1,0,0,270);viewport.BackgroundColor3=Color3.fromRGB(12,17,28);viewport.BorderSizePixel=0;viewport.Ambient=Color3.fromRGB(160,170,190);viewport.LightColor=Color3.fromRGB(255,245,230);viewport.Parent=parent
+  local viewport=Instance.new('ViewportFrame');viewport.Name='SchematicPreview';viewport.Size=UDim2.new(1,0,0,270);viewport.BackgroundColor3=Color3.fromRGB(14,13,11);viewport.BorderSizePixel=0;viewport.Ambient=Color3.fromRGB(160,170,190);viewport.LightColor=Color3.fromRGB(255,245,230);viewport.Parent=parent
   local world=Instance.new('WorldModel');world.Parent=viewport;local camera=Instance.new('Camera');camera.FieldOfView=45;camera.Parent=viewport;viewport.CurrentCamera=camera
   return setmetatable({viewport=viewport,world=world,camera=camera,yaw=35,pitch=15,zoom=1,parts={},schema=nil,lastRender=-math.huge},Preview)
  end
@@ -27,7 +27,7 @@ return function(Util,Schema,Inventory)
    local visible=layer==0 or e.layer==layer;if visible then filteredIndex=filteredIndex+1 end
    if visible and (filteredIndex-1)%stride==0 then
     local p=Instance.new(e.class=='WedgePart' and 'WedgePart' or 'Part');p.Name=e.id;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Size=Vector3.new(table.unpack(e.size))
-    p.CFrame=CFrame.Angles(0,math.rad(options.yaw or 0),0)*CFrame.new(table.unpack(e.position))*CFrame.Angles(math.rad(e.rotation[1]),math.rad(e.rotation[2]),math.rad(e.rotation[3]));p.Color=missing and Color3.fromRGB(245,80,100) or unknown and Color3.fromRGB(220,160,60) or e.color and Color3.new(table.unpack(e.color)) or Color3.fromRGB(82,134,245);p.Material=Enum.Material.SmoothPlastic
+    p.CFrame=CFrame.Angles(0,math.rad(options.yaw or 0),0)*CFrame.new(table.unpack(e.position))*CFrame.Angles(math.rad(e.rotation[1]),math.rad(e.rotation[2]),math.rad(e.rotation[3]));p.Color=missing and Color3.fromRGB(245,80,100) or unknown and Color3.fromRGB(220,160,60) or e.color and Color3.new(table.unpack(e.color)) or Color3.fromRGB(224,181,75);p.Material=Enum.Material.SmoothPlastic
     if e.material=='Dynamite' then p.Shape=Enum.PartType.Cylinder;p.Size=Vector3.new(3,.7,.7);p.CFrame=p.CFrame*CFrame.Angles(0,0,math.pi/2) end
     p.Parent=self.world;self.parts[#self.parts+1]=p;shown=shown+1
    end

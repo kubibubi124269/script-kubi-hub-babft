@@ -2,11 +2,13 @@ return function(M)
  local UI={};UI.__index=UI
  function UI.new(app)
   local self=setmetatable({app=app,navigation=app.navigation or M.Navigation,pages={},buttons={},order=0,listConnections={},accentItems={},cards={},cardBodies={},firstCard={},refreshers={},routes={}},UI)
-  self.palette={bg=Color3.fromRGB(12,15,24),panel=Color3.fromRGB(20,25,38),card=Color3.fromRGB(27,33,49),text=Color3.fromRGB(235,239,250),muted=Color3.fromRGB(150,165,190),accent=Color3.fromRGB(83,133,247),red=Color3.fromRGB(244,95,120)}
+  self.palette=M.Theme.palette()
   local old=app.player.PlayerGui:FindFirstChild('KubiHubUltimateV5');if old then old:Destroy() end
   self.gui=self:create('ScreenGui',{Name='KubiHubUltimateV5',ResetOnSpawn=false,DisplayOrder=95,ZIndexBehavior=Enum.ZIndexBehavior.Sibling},app.player.PlayerGui);app.runtime:own(self.gui)
   self.frame=self:create('Frame',{Name='Window',BackgroundColor3=self.palette.bg,BorderSizePixel=0,Active=true},self.gui);self:corner(self.frame,14)
+  self:create('UIStroke',{Color=self.palette.border,Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border},self.frame)
   self.header=self:create('Frame',{Size=UDim2.new(1,0,0,65),BackgroundColor3=self.palette.panel,BorderSizePixel=0,Active=true},self.frame);self:corner(self.header,14)
+  self:create('Frame',{Position=UDim2.new(0,14,1,-1),Size=UDim2.new(1,-28,0,1),BackgroundColor3=self.palette.accent,BorderSizePixel=0},self.header)
   self.title=self:create('TextLabel',{Position=UDim2.fromOffset(18,8),Size=UDim2.new(1,-120,0,25),BackgroundTransparency=1,Text='KUBI HUB / DELUXE',TextColor3=self.palette.text,TextSize=19,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left},self.header)
   self.subtitle=self:create('TextLabel',{Position=UDim2.fromOffset(18,36),Size=UDim2.new(1,-120,0,18),BackgroundTransparency=1,Text='V'..M.Version.current..'  •  TRYB ASYSTENTA',TextColor3=self.palette.muted,TextSize=11,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left},self.header)
   self.nav=self:create('ScrollingFrame',{BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=2,CanvasSize=UDim2.new(),AutomaticCanvasSize=Enum.AutomaticSize.Y},self.frame)
@@ -20,7 +22,7 @@ return function(M)
   self:bind(self.footer.Activated,function()if self.statusBody then self:reveal(self.statusBody) else self:show('DEBUG') end end)
   local function headerButton(text,x,fn)local b=self:create('TextButton',{Size=UDim2.fromOffset(28,28),Position=UDim2.new(1,x,0,17),BackgroundColor3=self.palette.card,Text=text,TextColor3=self.palette.text,TextSize=17,Font=Enum.Font.GothamBold,BorderSizePixel=0},self.header);self:corner(b,7);self:bind(b.Activated,fn)end
   headerButton('−',-76,function()self:hide()end);headerButton('×',-40,function()app:stopAll();self:hide()end)
-  self.bubble=self:create('TextButton',{Name='Reopen',Position=UDim2.new(0,10,.5,-24),Size=UDim2.fromOffset(48,48),Text='K',BackgroundColor3=self.palette.accent,TextColor3=Color3.new(1,1,1),TextSize=23,Font=Enum.Font.GothamBold,Visible=false,BorderSizePixel=0},self.gui);self:corner(self.bubble,12);self:bind(self.bubble.Activated,function()self.frame.Visible=true;self.bubble.Visible=false end)
+  self.bubble=self:create('TextButton',{Name='Reopen',Position=UDim2.new(0,10,.5,-24),Size=UDim2.fromOffset(48,48),Text='K',BackgroundColor3=self.palette.accent,TextColor3=self.palette.bg,TextSize=23,Font=Enum.Font.GothamBold,Visible=false,BorderSizePixel=0},self.gui);self:corner(self.bubble,12);self:bind(self.bubble.Activated,function()self.frame.Visible=true;self.bubble.Visible=false end)
   self.tooltip=self:create('TextLabel',{Size=UDim2.fromOffset(285,72),BackgroundColor3=self.palette.panel,TextColor3=self.palette.text,TextWrapped=true,TextSize=12,Font=Enum.Font.Gotham,Visible=false,ZIndex=90},self.gui);self:corner(self.tooltip,9)
   self.resize=self:create('TextButton',{Position=UDim2.new(1,-23,1,-23),Size=UDim2.fromOffset(20,20),Text='◢',TextColor3=self.palette.muted,BackgroundTransparency=1,Font=Enum.Font.Gotham,TextSize=15},self.frame)
   self:bind(self.header.InputBegan,function(input)if self:isPress(input) then self.drag={input=input,start=input.Position,position=self.frame.Position} end end)
@@ -72,7 +74,7 @@ return function(M)
   local target=self.routes[id];id=self.navigation.resolve(id)
   if not self.pages[id] then return end
   if self.search.Text~='' then self.search.Text='' end;self.results.Visible=false
-  self.scrollTarget=nil;self.current=id;for name,page in pairs(self.pages) do page.Visible=name==id;self.buttons[name].BackgroundColor3=self.palette.bg;self.buttons[name].TextColor3=name==id and self.palette.accent or self.palette.text;local stroke=self.buttons[name]:FindFirstChild('NavStroke');if stroke then stroke.Color=name==id and self.palette.accent or self.palette.card end end
+  self.scrollTarget=nil;self.current=id;for name,page in pairs(self.pages) do page.Visible=name==id;self.buttons[name].BackgroundColor3=name==id and self.palette.selected or self.palette.bg;self.buttons[name].TextColor3=name==id and self.palette.accent or self.palette.text;local stroke=self.buttons[name]:FindFirstChild('NavStroke');if stroke then stroke.Color=name==id and self.palette.accent or self.palette.border end end
   if target then self:scrollTo(self.cardBodies[target]) end
  end
  function UI:scrollTo(record)
@@ -87,6 +89,7 @@ return function(M)
  end
  function UI:card(page,title,description)
   local card=self:create('Frame',{Size=UDim2.new(1,-5,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=self.palette.card,BorderSizePixel=0},page);self:corner(card,11)
+  self:create('UIStroke',{Color=self.palette.border,Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border},card)
   self:create('UIPadding',{PaddingLeft=UDim.new(0,13),PaddingRight=UDim.new(0,13),PaddingTop=UDim.new(0,10),PaddingBottom=UDim.new(0,12)},card);self:create('UIListLayout',{Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder},card)
   local heading=self:button(card,title,function()end)
   local body=self:create('Frame',{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1},card)
@@ -141,7 +144,7 @@ return function(M)
  end
  function UI:feature(parent,title,get,action,build)
   local row=self:create('Frame',{Size=UDim2.new(1,0,0,40),BackgroundTransparency=1},parent)
-  local b=self:button(row,title,action);b.Size=UDim2.new(1,-38,1,0);self:rememberTerm(parent,title)
+  local b=self:button(row,title,action);b.Size=UDim2.new(1,build and -38 or 0,1,0);self:rememberTerm(parent,title)
   local function refresh()b.Text=self:t(title)..(get and ('  '..(get() and 'ON' or 'OFF')) or '');b.TextColor3=get and get() and self.palette.accent or self.palette.text end
   self.featureRefreshers=self.featureRefreshers or {};self.featureRefreshers[#self.featureRefreshers+1]=refresh;self.refreshers[#self.refreshers+1]=refresh;refresh();self:bind(b.Activated,refresh)
   if build then local entry=self:settingsFor(b,title,build);local gear=self:button(row,'⋯',entry.open);gear.Position=UDim2.new(1,-34,0,0);gear.Size=UDim2.fromOffset(34,40);self:bind(gear.InputBegan,function(input)if input.UserInputType==Enum.UserInputType.MouseButton2 then entry.open() end end) end
@@ -163,6 +166,7 @@ return function(M)
   return button
  end
  function UI:toggle(parent,title,get,set)
+  self:rememberTerm(parent,title)
   local b
   local function text()return self:t(title)..': '..(get() and 'ON' or 'OFF')end
   b=self:button(parent,'',function()local ok,err=set(not get());b.Text=text();return ok,err end);b.Text=text()
@@ -186,7 +190,7 @@ return function(M)
   for _,o in ipairs(parent:GetChildren()) do if o:IsA('GuiObject') then o:Destroy() end end
  end
  function UI:theme()
-  self.palette.accent=self.app.config.data.ui.theme=='PURPLE' and Color3.fromRGB(156,103,247) or Color3.fromRGB(83,133,247);self.bubble.BackgroundColor3=self.palette.accent;self:show(self.current or 'HOME')
+  self.bubble.BackgroundColor3=self.palette.accent;self:show(self.current or 'HOME');self:refreshFeatures()
  end
  function UI:refreshFeatures()for _,fn in ipairs(self.featureRefreshers or {}) do fn()end end
  function UI:refreshControls()for _,fn in ipairs(self.refreshers) do fn()end end
