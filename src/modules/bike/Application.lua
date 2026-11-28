@@ -1,8 +1,8 @@
 return function(M)
  local A={};A.__index=A;A.run=M.Application.run
- local N={order={'RIDE','QUICK','SETTINGS'},titles={RIDE='Jazda',QUICK='Narzędzia',SETTINGS='Ustawienia'},matches=M.Navigation.matches}
+ local N={order={'RIDE','GAME','QUICK','SETTINGS'},titles={RIDE='Jazda',GAME='Dodatki',QUICK='Narzędzia',SETTINGS='Ustawienia'},matches=M.Navigation.matches}
  function N.resolve(id)return id=='HOME' and 'RIDE' or id=='DEBUG' and 'SETTINGS' or id end
- function N.rank(id)return id=='RIDE' and 1 or id=='QUICK' and 2 or 3 end
+ function N.rank(id)for i,key in ipairs(N.order)do if id==key then return i end end;return 99 end
  local keys=Enum.KeyCode
  local tricks={keys.One,keys.Two,keys.Three,keys.Four}
  function A:localize(text)return M.Locale.text(self.language,text)end
@@ -202,7 +202,8 @@ return function(M)
   self.runtime:connect(self.input.WindowFocusReleased,function()self:stopAll()end,'Bike')
   self.runtime:connect(self.input.InputBegan,function(event)
    local key=event.KeyCode
-   if key==keys.F8 or (self.riding or self.highway.active) and not self.held[key] and (key==keys.A or key==keys.D or key==keys.S or key==keys.Space) then self:stop()end
+   if key==keys.F8 then self:stopAll()
+   elseif (self.riding or self.highway.active) and not self.held[key] and (key==keys.A or key==keys.D or key==keys.S or key==keys.Space) then self:stop()end
   end,'Bike')
   self.runtime:connect(self.player.Idled,function()
    if not self.riding or not self.config.data.bike.antiIdle then return end
