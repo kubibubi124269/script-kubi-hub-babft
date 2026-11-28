@@ -1,4 +1,18 @@
-# Testy KUBI HUB DELUXE 7.1
+# Testy KUBI HUB DELUXE 7.2.1
+
+## Ulepszenia 7.2.1
+
+Sprawdzono zapis i wczytywanie punktów przez profile MM2, Brainrot i Bike Universe, przypisanie współrzędnych do miejsca, zachowanie danych po STOP, ustawienia radaru pod PPM, dopasowanie HUD do małego ekranu oraz zachowanie pomiaru po zmianie opcji. Kontrolowany błąd kamery sprawdza przywrócenie stanu i zapis przyczyny w raporcie.
+
+W grze sprawdź **Pokaż zapisane punkty** po STOP i ponownym wczytaniu profilu. Potwierdź, że zapis odpowiada bieżącemu układowi mapy. Zmień zasięg radaru i ustawienia kamer pod PPM / ⋯.
+
+## Wydanie 7.2
+
+Testy uruchamiają każdy z pięciu trybów przez główny ekran wyboru. Sprawdzają po 15 dodatków przez przyciski GUI, włączanie i wyłączanie przełączników, generowanie trzech modeli, obrys, pauzę farmy, pomiary jazdy oraz przywracanie kamery, cząsteczek i zmian postaci. Poprzednie testy Buildera, tras, MM2, AutoSteal, konfiguracji i Fly są nadal uruchamiane.
+
+W Robloxie sprawdź kolejno wygląd na swojej rozdzielczości, nowe projekty po teście jednego bloku BABFT, widoczne role i przedmioty MM2, akcje Steal, rower oraz F8. Porównaj wynik trików i saldo przed oraz po jeździe. Klient testowy odtwarza kontrakty API i dane, a natywna fizyka, wygląd oraz wynik serwera pozostają do potwierdzenia w grze.
+
+## Wydanie 7.1
 
 1. W Bike Universe zapisz A–B na tym samym pasie. Sprawdź powrót do A i ustawienie roweru przed przytrzymaniem W. Sprawdź korektę po lekkim zjechaniu z linii i triki po wyprostowaniu.
 2. Sprawdź wyłączenie wejść na końcu, przerwę i powrót na start. Potwierdź w grze, czy trik zostaje rozliczony.

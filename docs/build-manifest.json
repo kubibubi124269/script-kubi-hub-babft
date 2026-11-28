@@ -1,6 +1,11 @@
 {
-  "version": "7.1.0",
+  "version": "7.2.1",
   "modules": [
+    {
+      "name": "Theme",
+      "file": "src/ui/Theme.lua",
+      "sha256": "b1c02c27a11e49e80234e6a3ba9ffc8f27ea99bf43d092bcbfc49a429045c072"
+    },
     {
       "name": "Tempo",
       "file": "src/core/Tempo.lua",
@@ -29,7 +34,7 @@
     {
       "name": "Config",
       "file": "src/config/Config.lua",
-      "sha256": "d6012c869dce8aed90384c7794de9b10f8834565fac809d32857ee690f027157"
+      "sha256": "246bb6fff443d42d1217abd49e358cb8fc9e69bb2b1d28033fc55ce6b6b1ade5"
     },
     {
       "name": "Schema",
@@ -99,7 +104,7 @@
     {
       "name": "Version",
       "file": "src/modules/tools/Version.lua",
-      "sha256": "6cc463136860cd251c237dcdc2d6bbed6a5492a967bed7aa9508d96b3f3ed081"
+      "sha256": "970e4da857415a38a09dd85b62bdbec16ab61cf28c2c794f471c911e34067863"
     },
     {
       "name": "Performance",
@@ -109,7 +114,7 @@
     {
       "name": "Movement",
       "file": "src/modules/movement/Controller.lua",
-      "sha256": "608dfab82c6bc63d3170195aa213ad1f5957bd3b624ee46b9a2476f8e26a6629"
+      "sha256": "70ea31963cdb496b19ca2e9d0510bee9451e6531be332035b1301928cdf05917"
     },
     {
       "name": "Effects",
@@ -129,7 +134,7 @@
     {
       "name": "Navigation",
       "file": "src/ui/Navigation.lua",
-      "sha256": "70cdbacb1fe010441e66780fb4e443bf231bc32db2b193093e97a716d194d5f4"
+      "sha256": "e4947cc0c165adb01d501527790fb626e6d71f94490dbcb59b4f8738f29b2082"
     },
     {
       "name": "MM2Navigation",
@@ -149,7 +154,7 @@
     {
       "name": "MM2Controller",
       "file": "src/modules/mm2/Controller.lua",
-      "sha256": "94b422d28baa80f803a33c3e61e76e4fe64a26382ae3bd6365b457abe10df82b"
+      "sha256": "3eac06b7e63e3f80edae7c2a9ff01f739551e4ee816a232147b082f7f9b11931"
     },
     {
       "name": "AvatarAppearance",
@@ -164,12 +169,12 @@
     {
       "name": "Preview",
       "file": "src/ui/Preview.lua",
-      "sha256": "11d47f6e1609702ea810f5cf992b016e41f64aae8fec6140ee5f7a13aa249431"
+      "sha256": "2c019d5ca89f9798002479097f3e93b70365fe705bf217bb6042b428c1ea661a"
     },
     {
       "name": "UI",
       "file": "src/ui/Window.lua",
-      "sha256": "40b86ae5e83577f252aae99deaee94fcd5f46dc040400e9498998c76a15b95c5"
+      "sha256": "a313bc4f03cda1329ba88c43de012dccc14ab50247b977b764a5668245527ace"
     },
     {
       "name": "ExtraPages",
@@ -179,17 +184,17 @@
     {
       "name": "Application",
       "file": "src/core/Application.lua",
-      "sha256": "a98076e6b37609d318eec604d862a42e60331c8dc3dcc84351358d8a5eb68c09"
+      "sha256": "6740e5f2f1aee27d5c688ef7ecf658322eebecabb86665e76e3c7a85f828f061"
     },
     {
       "name": "MM2App",
       "file": "src/modules/mm2/Application.lua",
-      "sha256": "7d3337f85ba4dea1c71dc85257f2eb28469d64361a2182a75e5e03e9deba9f69"
+      "sha256": "bb569ce858031ab58da8ee08a0601cc462214acc7459c82bbe7ff415327d17d4"
     },
     {
       "name": "UniversalApp",
       "file": "src/modules/tools/Universal.lua",
-      "sha256": "9c4b6cfca8420667c9002ec752051e8583b731b55e8bc3d82cea44be46c32bbb"
+      "sha256": "156107d3c439d955445035136e4c9fb625eb471d36ff9568b5e664380581f609"
     },
     {
       "name": "QuickTools",
@@ -204,17 +209,17 @@
     {
       "name": "BrainrotApp",
       "file": "src/modules/brainrot/Application.lua",
-      "sha256": "1dde4748da539ff1aa998d72e31767e659bdd885ff9fe3a78fbeb2630e8b9546"
+      "sha256": "3c841a354faedc2539100c984af33de07a5b6e7456adec704d9c2211e6494039"
     },
     {
       "name": "Locale",
       "file": "src/core/Locale.lua",
-      "sha256": "93e568d4103da50dde25f91c57fe8ef476d311fb01364398347f309c2b9917bf"
+      "sha256": "0b7d7b77f85b50336aa28fd175fb67a9c7a6db727180a92ab52840ede55a0eff"
     },
     {
       "name": "Profiles",
       "file": "src/core/Profiles.lua",
-      "sha256": "1369ced54df43507a9145eb1ba3f33cca42ca8c910e5e3bc62645d749c64dee6"
+      "sha256": "b988e8096b194aba35e8d0867f3a2af2467acbb52a0c1d3605d7d1dee1540e36"
     },
     {
       "name": "CommunityLinks",
@@ -234,13 +239,23 @@
     {
       "name": "BikeApp",
       "file": "src/modules/bike/Application.lua",
-      "sha256": "a1d1fc6509c10fcc97d80b19ea8068006e89f58d2ce44e0f8a6bbe84125b02f4"
+      "sha256": "b825b3639f00976416601fd827356e88b4fc2a80c5adc6cf6f20fdb08cef3c91"
+    },
+    {
+      "name": "Workshop",
+      "file": "src/modules/builder/Workshop.lua",
+      "sha256": "dbbbd0ae6c282a9fc4e24e74f92e70660c4d2dd110f4ceeb373ed7da06b9dc1d"
+    },
+    {
+      "name": "GameTools",
+      "file": "src/ui/GameTools.lua",
+      "sha256": "d9bce936c7b639c48a4487fc71069e2a1366359492a4d2aa7b50c2fbb7f57e24"
     },
     {
       "name": "Launcher",
       "file": "src/core/Launcher.lua",
-      "sha256": "acdb5f1818dcded5013e938ca90027da8fd05a21d682c5a0df73d701b4dd602d"
+      "sha256": "08ef5d5eb25e7543bc70177bed828a17836a365ba15229dec4bd5d3985d3992f"
     }
   ],
-  "mainSha256": "82c22eb96f38f74b600a15db58f06146e4d7c38129b08e1f9266d37a4b922d31"
+  "mainSha256": "24d179071883f12d2060aa0f6ce016184b9dba2d11191fb768d449e088689f21"
 }
