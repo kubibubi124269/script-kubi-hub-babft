@@ -1,4 +1,9 @@
-# Funkcje KUBI HUB DELUXE 7.1
+# Funkcje KUBI HUB DELUXE 7.2.1
+
+W 7.2.1 dodatki mają ustawienia radaru, ostrzeżeń i kamer pod PPM / ⋯, zapis punktów w profilach, przewijany HUD oraz panel kontroli działania.
+
+Wydanie 7.2 dodaje czarno-złoty wygląd i osobną zakładkę **Dodatki** w każdym trybie. [Lista 75 nowych funkcji](docs/V7.2-FEATURES.md) opisuje wszystkie 15 pozycji dla każdej gry.
+
 
 - **Bike Universe → Jazda → Autostrada:** zapisz dwie pozycje na tym samym prostym pasie. Farma ustawia rower w A, koryguje kierunek i wykonuje wheelie i triki ze zwykłej sekcji Jazda. Na końcu czeka przed powrotem do A. Po kraksie próbuje wrócić, odtworzyć rower przez Q i wsiąść przez E. F8 lub utrata fokusu zatrzymują automat. Brak gwarancji wypłaty lub akceptacji teleportu przez grę.
 - **Bike Universe → Jazda → Lot na motorze:** WASD, Spacja, lewy Ctrl, regulacja prędkości pod PPM / ⋯, F8. Tryb odłącza napęd lotu po zejściu i nie działa równocześnie z farmą.
