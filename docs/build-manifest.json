@@ -1,5 +1,5 @@
 {
-  "version": "7.2.1",
+  "version": "7.3.0",
   "modules": [
     {
       "name": "Theme",
@@ -34,7 +34,7 @@
     {
       "name": "Config",
       "file": "src/config/Config.lua",
-      "sha256": "246bb6fff443d42d1217abd49e358cb8fc9e69bb2b1d28033fc55ce6b6b1ade5"
+      "sha256": "d9d9b88a8fb9124ccea8af417a32aefbea312e8f5cffdc38752693d8291072ca"
     },
     {
       "name": "Schema",
@@ -104,7 +104,7 @@
     {
       "name": "Version",
       "file": "src/modules/tools/Version.lua",
-      "sha256": "970e4da857415a38a09dd85b62bdbec16ab61cf28c2c794f471c911e34067863"
+      "sha256": "22de30375a386b370e63594689efd390e27e5686a5a38068ba21b364da2ea248"
     },
     {
       "name": "Performance",
@@ -154,7 +154,7 @@
     {
       "name": "MM2Controller",
       "file": "src/modules/mm2/Controller.lua",
-      "sha256": "3eac06b7e63e3f80edae7c2a9ff01f739551e4ee816a232147b082f7f9b11931"
+      "sha256": "31e6dc059b22f3ec9e59cad66ac1ca4e44a41cd23b764847bf6b614b8189bd6f"
     },
     {
       "name": "AvatarAppearance",
@@ -189,7 +189,7 @@
     {
       "name": "MM2App",
       "file": "src/modules/mm2/Application.lua",
-      "sha256": "bb569ce858031ab58da8ee08a0601cc462214acc7459c82bbe7ff415327d17d4"
+      "sha256": "95eee5af6984356273cab1e7ea0762f3d9a2074af0e2528d6ef3d47f60e55339"
     },
     {
       "name": "UniversalApp",
@@ -249,7 +249,7 @@
     {
       "name": "GameTools",
       "file": "src/ui/GameTools.lua",
-      "sha256": "d9bce936c7b639c48a4487fc71069e2a1366359492a4d2aa7b50c2fbb7f57e24"
+      "sha256": "b8728394997b2356654769a8ddaaa1862048f6441972c2bc367ee9fd63c6db4f"
     },
     {
       "name": "Launcher",
@@ -257,5 +257,5 @@
       "sha256": "08ef5d5eb25e7543bc70177bed828a17836a365ba15229dec4bd5d3985d3992f"
     }
   ],
-  "mainSha256": "24d179071883f12d2060aa0f6ce016184b9dba2d11191fb768d449e088689f21"
+  "mainSha256": "d9d18471e56c9054c90c0ee20b7cc442a3dc6e1c6eec96c139a2902dcb1bd992"
 }

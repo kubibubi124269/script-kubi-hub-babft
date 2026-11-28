@@ -1,4 +1,11 @@
-# Testy KUBI HUB DELUXE 7.2.1
+# Testy KUBI HUB DELUXE 7.3
+
+## Full Auto MM2
+
+Test klienta przechodzi przez główny wybór gry i kontrolkę Full Auto. Obejmuje zbieranie bez broni, oczekiwanie przy pełnej torbie, ograniczenie prób podnoszenia pistoletu, obserwację własnego wyposażenia, wybór Murderera, blokadę strzału przez ścianę, obieg celów z nożem i pierwszeństwem Sheriffa, respawn celu, następną rundę, profil, pauzę, ręczny STOP, konflikt z Fly oraz błąd podnoszenia broni.
+
+W grze przetestuj oddzielnie rolę Innocenta, Sheriffa i Murderera. Potwierdź przyznanie broni po podniesieniu, trafienie z pistoletu, użycie noża i przyrost monet. Wynik rundy sprawdź w jej interfejsie. Stan Full Auto opisuje podejmowane akcje. Testy offline nie przyznają zwycięstw ani waluty.
+
 
 ## Ulepszenia 7.2.1
 
