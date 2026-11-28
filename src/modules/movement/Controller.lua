@@ -43,7 +43,7 @@ return function(Util)
  function Movement:tick()
   if not self.fly then return end
   local _,h,r=self:character();local c=workspace.CurrentCamera
-  if not h or not r or h.Health<=0 or not self.velocity or not self.velocity.Parent then self:reset();return end
+  if not h or not r or h.Health<=0 or not self.velocity or self.velocity.Parent~=r or not self.align or self.align.Parent~=r then self:reset();return end
   local move=Vector3.zero
   if c and not self.input:GetFocusedTextBox() then
    for _,s in ipairs({{Enum.KeyCode.W,c.CFrame.LookVector},{Enum.KeyCode.S,-c.CFrame.LookVector},{Enum.KeyCode.D,c.CFrame.RightVector},{Enum.KeyCode.A,-c.CFrame.RightVector},{Enum.KeyCode.Space,Vector3.yAxis},{Enum.KeyCode.LeftControl,-Vector3.yAxis}}) do if self.input:IsKeyDown(s[1]) then move=move+s[2] end end
